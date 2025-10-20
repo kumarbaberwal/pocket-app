@@ -1,4 +1,5 @@
 import pocketlogo from "@/assets/images/pocket-logo.png";
+import { useSocialAuth } from "@/hooks/useSocialAuth";
 import { COLORS } from "@/utils/colors";
 import AntDesign from "@expo/vector-icons/AntDesign";
 import { Link } from "expo-router";
@@ -7,14 +8,14 @@ import React from 'react';
 import { Image, KeyboardAvoidingView, Platform, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 
-export default function index() {
+export default function Index() {
+
+  const { handleSocialAuth } = useSocialAuth();
 
   const openLink = () => {
     WebBrowser.openBrowserAsync("https://galaxies.dev")
   }
 
-
-  const handleSocialLogin = (provider: string) => { }
   return (
     <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === "ios" ? "padding" : undefined}>
       <View style={styles.header}>
@@ -32,7 +33,7 @@ export default function index() {
       <View style={styles.buttonSection}>
         <TouchableOpacity
           style={styles.button}
-          onPress={() => handleSocialLogin("oauth_google")}
+          onPress={() => handleSocialAuth("oauth_google")}
         >
           <AntDesign name="google" size={20} color={"#000"} />
           <Text style={styles.buttonText}>
@@ -41,7 +42,7 @@ export default function index() {
         </TouchableOpacity>
         <TouchableOpacity
           style={styles.button}
-          onPress={() => handleSocialLogin("oauth_apple")}
+          onPress={() => handleSocialAuth("oauth_apple")}
         >
           <AntDesign name="apple" size={20} color={"#000"} />
           <Text style={styles.buttonText}>

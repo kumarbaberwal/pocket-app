@@ -1,10 +1,21 @@
-import React from 'react'
-import { Text, View } from 'react-native'
+import { useAuth, useUser } from "@clerk/clerk-expo";
+import React from 'react';
+import { Button, ScrollView, Text } from 'react-native';
 
 export default function Settings() {
+  const { signOut } = useAuth();
+  const { user } = useUser();
+
+
   return (
-    <View>
-      <Text>Settings</Text>
-    </View>
+    <ScrollView
+      contentContainerStyle={{
+        flex: 1,
+      }}
+      contentInsetAdjustmentBehavior="automatic"
+    >
+      <Text>Your account: {user?.emailAddresses[0].emailAddress}</Text>
+      <Button title="SignOut" onPress={() => signOut()} />
+    </ScrollView>
   )
 }
