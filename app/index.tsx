@@ -1,14 +1,22 @@
 import pocketlogo from "@/assets/images/pocket-logo.png";
 import { COLORS } from "@/utils/colors";
 import AntDesign from "@expo/vector-icons/AntDesign";
+import { Link } from "expo-router";
+import * as WebBrowser from "expo-web-browser";
 import React from 'react';
-import { Image, KeyboardAvoidingView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Image, KeyboardAvoidingView, Platform, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 
 export default function index() {
+
+  const openLink = () => {
+    WebBrowser.openBrowserAsync("https://galaxies.dev")
+  }
+
+
   const handleSocialLogin = (provider: string) => { }
   return (
-    <KeyboardAvoidingView style={styles.container} behavior="padding">
+    <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === "ios" ? "padding" : undefined}>
       <View style={styles.header}>
         <View style={styles.logo}>
           <Image
@@ -48,6 +56,51 @@ export default function index() {
           OR
         </Text>
         <View style={styles.line} />
+      </View>
+
+      <View style={styles.emailSection}>
+        <TextInput
+          style={styles.emailInput}
+          placeholder="Email"
+          placeholderTextColor={"#999"}
+          keyboardType="email-address"
+          autoCapitalize="none"
+          autoCorrect={false}
+          autoComplete="email"
+        />
+
+        <TouchableOpacity
+          style={styles.nextButton}
+        >
+          <Text style={styles.nextButtonText}>Next</Text>
+        </TouchableOpacity>
+
+        <Link href={"/home"} replace asChild>
+          <TouchableOpacity
+            style={{
+              marginTop: 16,
+            }}
+          >
+            <Text style={{
+              color: COLORS.secondary,
+              fontWeight: "bold",
+              fontSize: 16,
+              alignSelf: "center",
+            }}>
+              Skip for now
+            </Text>
+          </TouchableOpacity>
+        </Link>
+      </View>
+
+      <View style={styles.footer}>
+        <Text style={styles.termsText}>
+          By proceeding, you agree to:{'\n'}
+          Pocket&apos;s{" "}
+          <Text style={styles.link} onPress={openLink}>
+            Terms of Service
+          </Text>
+        </Text>
       </View>
     </KeyboardAvoidingView>
   )
@@ -109,5 +162,42 @@ const styles = StyleSheet.create({
   orText: {
     color: COLORS.textLight,
     fontSize: 14,
+  },
+  emailSection: {
+    marginBottom: 30,
+  },
+  emailInput: {
+    borderWidth: 2,
+    borderColor: COLORS.primary,
+    borderRadius: 8,
+    paddingVertical: 16,
+    paddingHorizontal: 16,
+    fontSize: 16,
+    marginBottom: 16,
+  },
+  nextButton: {
+    backgroundColor: COLORS.secondary,
+    borderRadius: 8,
+    paddingVertical: 16,
+    alignItems: "center",
+    justifyContent: "center"
+  },
+  nextButtonText: {
+    color: COLORS.white,
+    fontSize: 16,
+    fontWeight: "bold"
+  },
+  footer: {
+    marginTop: 20,
+  },
+  termsText: {
+    fontSize: 12,
+    color: COLORS.textGray,
+    textAlign: "center",
+    lineHeight: 18,
+  },
+  link: {
+    color: COLORS.primary,
+    textDecorationLine: "underline",
   }
 })
